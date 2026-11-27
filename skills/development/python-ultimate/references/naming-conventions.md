@@ -121,16 +121,16 @@ From the repository root, use the included validator to check naming:
 
 ```bash
 # Check a single variable name
-uv run skills/development/python-ultimate/assets/check_path_naming.py output_file
+uv run skills/development/python-ultimate/scripts/check_path_naming.py output_file
 # Output: is_file
 
 # Scan Python files for violations
-uv run skills/development/python-ultimate/assets/check_path_naming.py --check-files src/
+uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-files src/
 # Scan forbidden patterns; fixture counts are documented in the expected-output guide
-uv run skills/development/python-ultimate/assets/check_path_naming.py --check-forbidden skills/development/python-ultimate/assets/examples/
+uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-forbidden skills/development/python-ultimate/scripts/fixtures/
 ```
 
-See the [forbidden-scan fixture expectations](../assets/examples/forbidden-scan-expected.md).
+See the [forbidden-scan fixture expectations](../scripts/fixtures/forbidden-scan-expected.md).
 
 Both modes exit `0` clean, `1` on findings, and `2` when the scan itself was
 unreliable — an empty directory or a file that cannot be read or parsed. Never

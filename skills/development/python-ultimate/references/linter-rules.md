@@ -64,15 +64,15 @@ Two rules have no honest linter equivalent and live in a shipped scanner instead
 
 | Rule | Why a linter cannot express it | Scanner |
 | --- | --- | --- |
-| `IMPORT-ERROR-GUARD` | Needs the dependency declaration (PEP 723 block or `pyproject.toml`) to decide whether the guard is dead weight or a legitimate optional probe | `assets/check_antipatterns.py` |
-| `BANNED-NOQA` | A project may ban specific suppression codes (`# noqa: PLW0603`) while allowing others; Ruff only reports unused or blanket noqa | `assets/check_antipatterns.py --ban-noqa CODE` |
+| `IMPORT-ERROR-GUARD` | Needs the dependency declaration (PEP 723 block or `pyproject.toml`) to decide whether the guard is dead weight or a legitimate optional probe | `scripts/check_antipatterns.py` |
+| `BANNED-NOQA` | A project may ban specific suppression codes (`# noqa: PLW0603`) while allowing others; Ruff only reports unused or blanket noqa | `scripts/check_antipatterns.py --ban-noqa CODE` |
 
 ```bash
 # Everything a linter covers: let the linter do it.
 uvx ruff check --select PLW0603,PGH004,RUF100,PTH,UP045,PLC0415,TCH .
 
 # Only the two rules a linter cannot express:
-uv run assets/check_antipatterns.py src --ban-noqa PLW0603
+uv run scripts/check_antipatterns.py src --ban-noqa PLW0603
 ```
 
 The scanner exits `0` clean, `1` on findings, and `2` when the scan itself was

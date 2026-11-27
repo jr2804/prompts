@@ -1,13 +1,13 @@
 # Forbidden Scan Fixtures: Expected Output
 
 Use these fixtures to validate `--check-forbidden` behavior from
-`skills/development/python-ultimate/assets/check_path_naming.py`. Run the command
+`skills/development/python-ultimate/scripts/check_path_naming.py`. Run the command
 below from the repository root.
 
 ## Command
 
 ```bash
-uv run skills/development/python-ultimate/assets/check_path_naming.py --check-forbidden skills/development/python-ultimate/assets/examples/
+uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-forbidden skills/development/python-ultimate/scripts/fixtures/
 ```
 
 ## Expected Matches by File
@@ -23,7 +23,7 @@ Expected count:
 
 - 4 matches
 
-These fixtures are deliberately non-compliant, so `assets/examples/.ruff.toml`
+These fixtures are deliberately non-compliant, so `scripts/fixtures/.ruff.toml`
 excludes them from `ruff check --fix --unsafe-fixes`. Without that exclusion the
 repository lint task rewrites `Optional[str]` to `str | None` and drops the
 `TYPE_CHECKING` block, leaving the fixture with nothing to detect.
@@ -63,6 +63,6 @@ Both scanners refuse to report success when they scanned nothing, or when a file
 could not be read or parsed. An empty directory or a syntax error exits `2`:
 
 ```bash
-uv run skills/development/python-ultimate/assets/check_path_naming.py --check-forbidden /empty/dir
+uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-forbidden /empty/dir
 # ERROR: no Python files found under /empty/dir - refusing to report success
 ```

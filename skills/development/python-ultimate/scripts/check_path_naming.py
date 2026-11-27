@@ -11,21 +11,21 @@ naming conventions for files, directories, and paths.
 Run these commands from the repository root:
 
 Usage:
-    uv run skills/development/python-ultimate/assets/check_path_naming.py <name>
-    uv run skills/development/python-ultimate/assets/check_path_naming.py --check-files <python-file-or-directory>
-    uv run skills/development/python-ultimate/assets/check_path_naming.py --check-forbidden <python-file-or-directory>
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py <name>
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-files <python-file-or-directory>
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-forbidden <python-file-or-directory>
 
 Examples:
-    uv run skills/development/python-ultimate/assets/check_path_naming.py output_file
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py output_file
     # Output: is_file
 
-    uv run skills/development/python-ultimate/assets/check_path_naming.py cache_dir
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py cache_dir
     # Output: is_dir
 
-    uv run skills/development/python-ultimate/assets/check_path_naming.py --check-files src/
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-files src/
     # Output: List of violations in Python files
 
-    uv run skills/development/python-ultimate/assets/check_path_naming.py --check-forbidden src/
+    uv run skills/development/python-ultimate/scripts/check_path_naming.py --check-forbidden src/
     # Output: List of forbidden pattern matches in Python files
 """
 

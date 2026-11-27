@@ -673,7 +673,7 @@ def scan_file(
             "distribution name (PIL/Pillow) cannot be matched and reporting it "
             "as undeclared would be a false positive.\n"
             "Fix: run this in the project environment, e.g.\n"
-            "  uv run assets/check_antipatterns.py <paths>\n"
+            "  uv run scripts/check_antipatterns.py <paths>\n"
             "or install the dependencies first with `uv sync`."
         )
     return violations, None
@@ -716,7 +716,7 @@ def main(argv: list[str] | None = None) -> int:
         metavar="GLOB",
         help=(
             "Directory-name or glob to skip (repeatable). Use for deliberately "
-            "non-compliant fixtures, e.g. --exclude examples."
+            "non-compliant fixtures, e.g. --exclude fixtures."
         ),
     )
     parser.add_argument("--json", action="store_true", help="Emit JSON output.")

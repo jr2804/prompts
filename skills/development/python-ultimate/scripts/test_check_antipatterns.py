@@ -20,7 +20,7 @@ Two halves, and the second is the one usually missing:
    complementary case, so each "cannot derive" case is paired with a run that
    must NOT fail for the same reason.
 
-Run with ``uv run assets/test_check_antipatterns.py`` from the skill directory.
+Run with ``uv run scripts/test_check_antipatterns.py`` from the skill directory.
 """
 
 import ast

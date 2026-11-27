@@ -4,14 +4,31 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: python -m py_compile skills/development/python-ultimate/assets/check_antipatterns.py
-      - run: uv run skills/development/python-ultimate/assets/test_check_antipatterns.py
+
+      # actions/setup-python does not install uv; the skill scripts are PEP 723
+      # scripts run through ``uv run``.
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Byte-compile every Python file under skills/
+        run: python -m compileall -q skills
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
+
+      - name: Run the python-ultimate scanner contract tests
+        run: uv run skills/development/python-ultimate/scripts/test_check_antipatterns.py
+
+      - name: Validate the python-ultimate skill against the Agent Skills spec
+        run: uvx --from skills-ref agentskills validate skills/development/python-ultimate

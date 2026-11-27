@@ -33,7 +33,7 @@ A modular Python guide. This entrypoint routes tasks to concise reference files;
 - **Running Python:** [uv Execution](references/uv.md)
 - **Writing standalone scripts:** [uv Scripts](references/uv-scripts.md)
 - **Managing a project:** [uv Projects](references/uv-projects.md)
-- **Scanning for antipatterns a linter cannot catch:** `uv run assets/check_antipatterns.py <paths>`; see [Linter Rules](references/linter-rules.md#which-tool-enforces-what)
+- **Scanning for antipatterns a linter cannot catch:** `uv run scripts/check_antipatterns.py <paths>`; see [Linter Rules](references/linter-rules.md#which-tool-enforces-what)
 
 ## Routing and Commands
 
@@ -121,13 +121,13 @@ Ruff owns most mechanical rules. Only two checks need the project context Ruff
 cannot see, and both live in one script:
 
 ```bash
-uv run assets/check_antipatterns.py src --ban-noqa PLW0603
-uv run assets/check_antipatterns.py . --exclude examples   # skip deliberate fixtures
+uv run scripts/check_antipatterns.py src --ban-noqa PLW0603
+uv run scripts/check_antipatterns.py . --exclude fixtures   # skip deliberate fixtures
 ```
 
 `IMPORT-ERROR-GUARD` and `BANNED-NOQA` are documented in
 [Linter Rules](references/linter-rules.md). Naming checks use
-`assets/check_path_naming.py` (see [Naming](references/naming-conventions.md)).
+`scripts/check_path_naming.py` (see [Naming](references/naming-conventions.md)).
 Both scanners exit `0` clean, `1` on findings, and `2` when the scan itself was
 unreliable (nothing scanned, an unparseable file, or a fact the rules need could
 not be derived) — never treat `2` as a pass. Run them through `uv run` in the
@@ -135,8 +135,8 @@ project environment, not `python -I`: the distribution map that resolves
 `PIL` → `Pillow` comes from installed packages, and without it a guard on an
 aliased import fails the scan instead of being judged.
 
-The exit contract is pinned by `assets/test_check_antipatterns.py`
-(`uv run assets/test_check_antipatterns.py`). Keep it passing when changing a
+The exit contract is pinned by `scripts/test_check_antipatterns.py`
+(`uv run scripts/test_check_antipatterns.py`). Keep it passing when changing a
 scanner: it asserts every documented exit-2 cause, and — the half usually
 missing — that honest runs still pass, so a guard cannot drift into rejecting
 scans that established every fact they needed.

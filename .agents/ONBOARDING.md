@@ -15,7 +15,7 @@ Python helper scripts for skill development. Full catalog at `README.md`.
 mise up
 
 # run Python helper scripts (ALWAYS through uv)
-uv run ./skills/skill-creator/scripts/<script>.py
+uv run ./skills/skill-tools/skill-creator/scripts/<script>.py
 
 # check Python types (applies ty fixes)
 mise run typecheck
@@ -32,8 +32,11 @@ mise run format-md
 # run tests
 uv run pytest <paths> -v --tb=short
 
+# run the python-ultimate scanner tests (unittest; CI runs them too)
+uv run skills/development/python-ultimate/scripts/test_check_antipatterns.py
+
 # validate a skill against the Agent Skills spec
-uvx skills-ref validate <path-to-skill>
+uvx --from skills-ref agentskills validate <path-to-skill>
 ```
 
 Ty ignores unresolved imports because this repository contains standalone,
