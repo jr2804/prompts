@@ -395,7 +395,7 @@ def _module_distribution_map() -> dict[str, frozenset[str]]:
         return {}
     try:
         mapping = packages_distributions()
-    except PackageNotFoundError, OSError:  # pragma: no cover - broken environment
+    except (PackageNotFoundError, OSError):  # pragma: no cover - broken environment
         return {}
     return {
         module: frozenset(distributions)
@@ -881,7 +881,7 @@ def _known_ruff_codes() -> frozenset[str] | None:
             timeout=_RUFF_TIMEOUT_SECONDS,
             check=False,
         )
-    except OSError, subprocess.SubprocessError:
+    except (OSError, subprocess.SubprocessError):
         return None
     if result.returncode != 0 or not (result.stdout or "").strip():
         return None
