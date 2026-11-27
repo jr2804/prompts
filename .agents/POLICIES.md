@@ -102,11 +102,12 @@ mise run typecheck
 # lint Python code
 ruff check <paths> --fix
 
-# run tests
+# run tests (the scanner tests are plain unittest, also run by CI)
 uv run pytest <paths> -v --tb=short
+uv run skills/development/python-ultimate/scripts/test_check_antipatterns.py
 
 # validate a skill against the Agent Skills spec
-uvx skills-ref validate <path-to-skill>
+uvx --from skills-ref agentskills validate <path-to-skill>
 ```
 
 `mise run typecheck` ignores unresolved imports because this repository contains
