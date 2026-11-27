@@ -17,8 +17,9 @@ jobs:
           python-version: "3.14"
 
       # actions/setup-python does not install uv; the skill scripts are PEP 723
-      # scripts run through ``uv run``.
-      - uses: astral-sh/setup-uv@v10
+      # scripts run through ``uv run``. setup-uv publishes no major moving
+      # tag, so pin its release commit (v10.4.0) as its README recommends.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
 
