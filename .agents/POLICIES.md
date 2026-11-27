@@ -86,7 +86,7 @@ once.
 
 ### Size budget
 
-- `.agents/` files: ≤ **120 lines**. They are always-injected context.
+- `.agents/` files: ≤ **160 lines**. They are always-injected context.
 - Subtree `AGENTS.md`: ≤ **250 lines**. Loaded cumulatively with every
   parent on entry — the deep-path cost adds up fast.
 
